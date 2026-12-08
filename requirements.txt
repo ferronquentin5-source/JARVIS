@@ -1,0 +1,3 @@
+# Dépendances de la version hébergée (serveur_web.py). Le reste de JARVIS n'utilise que la bibliothèque standard.
+edge-tts>=6.1.9
+tinytuya>=1.13.0

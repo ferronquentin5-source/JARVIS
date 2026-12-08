@@ -1,0 +1,25 @@
+# Déploiement en un clic sur Render (https://render.com) : « New + » → « Blueprint » → ton dépôt GitHub.
+services:
+  - type: web
+    name: jarvis
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python serveur_web.py
+    healthCheckPath: /sante
+    envVars:
+      - key: JARVIS_PASSWORD
+        sync: false        # tu le saisis toi-même dans Render (jamais dans le code)
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JARVIS_TINYTUYA
+        sync: false
+      - key: JARVIS_DEVICES
+        sync: false
+      - key: JARVIS_VILLE
+        sync: false
+      - key: JARVIS_SECRET
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.4
